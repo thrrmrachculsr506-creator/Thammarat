@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Responsive Styles
+   Mobile-First (Default: < 640px)
+   Breakpoints: 640px (Tablet/Small Laptop), 1024px (Desktop)
+   ========================================================================== */
+
+.app-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-4);
+}
+
+/* Base Mobile adjustments (< 640px) */
+@media (max-width: 639px) {
+  .brand-subtitle {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Tablet & Medium Screens (>= 640px) */
+@media (min-width: 640px) {
+  .app-container {
+    max-width: 640px;
+  }
+
+  .activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-4);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .modal-overlay {
+    align-items: center; /* Center modal on tablet/desktop */
+  }
+
+  .modal-sheet {
+    border-radius: var(--radius-lg);
+    transform: scale(0.95);
+  }
+
+  .modal-overlay.open .modal-sheet {
+    transform: scale(1);
+  }
+}
+
+/* Desktop Screens (>= 1024px) */
+@media (min-width: 1024px) {
+  .app-container {
+    max-width: 1024px;
+    padding: var(--spacing-6);
+  }
+
+  .app-header {
+    padding: 0 var(--spacing-8);
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Centered container for bottom nav or compact dock */
+  .bottom-nav {
+    max-width: 680px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: var(--radius-full);
+    bottom: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--neutral-300);
+    height: 58px;
+  }
+
+  body {
+    padding-bottom: 90px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .app-header,
+  .bottom-nav,
+  .role-switcher-select,
+  .btn,
+  .toast-container {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0;
+    background-color: #ffffff;
+  }
+
+  .card, .ticket-card {
+    border: 1px solid #000;
+    box-shadow: none;
+  }
+}
